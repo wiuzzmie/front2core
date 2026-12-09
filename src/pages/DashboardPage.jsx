@@ -115,7 +115,6 @@ function OverallRing({ overall }) {
       >
         <span className={styles.ringInner}>
           <strong>{overall.percent}%</strong>
-          <span>{overall.completed}/{overall.total}</span>
         </span>
       </div>
       <Link to="/progress" className={shared.textLink}>{t.nav.progress} →</Link>
