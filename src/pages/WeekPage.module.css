@@ -1,0 +1,28 @@
+.page {
+  max-width: var(--width-reading);
+}
+
+.objectives {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-reading);
+  line-height: var(--leading-normal);
+}
+
+.objectives li {
+  position: relative;
+  padding-left: var(--space-6);
+}
+
+.objectives li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+.reflectionIntro {
+  margin-bottom: var(--space-5);
+}

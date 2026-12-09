@@ -1,0 +1,412 @@
+/* ================================================================
+   Isometric system city
+   Grid: 3 columns × 2 rows of cells. Sizes are CSS variables so the
+   whole city can be scaled on small screens by changing two numbers.
+   ================================================================ */
+
+.wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background:
+    radial-gradient(ellipse at 30% 60%, color-mix(in srgb, var(--color-phase-2) 10%, transparent), transparent 70%),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden; /* a spun or tilted city never spills outside the card */
+}
+
+/* ---------- The scene ---------- */
+
+.scene {
+  --cell: 108px;     /* size of one grid cell */
+  --b: 54px;         /* width of one building */
+  --rx: 60deg;       /* tilt (changed by the mouse) */
+  --rz: -45deg;      /* turn (changed by the mouse) */
+  position: relative;
+  height: 15.5rem;
+  perspective: 1000px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y; /* on phones: drag sideways to spin, scroll up/down as normal */
+}
+
+.dragging {
+  cursor: grabbing;
+}
+
+/* While dragging, follow the pointer instantly (no easing) */
+.dragging .platform,
+.dragging .billboard {
+  transition: none;
+}
+
+.hint {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+  z-index: 1; /* above the platform */
+  padding: 1px 6px;
+  background: rgb(255 255 255 / 0.75);
+  border-radius: var(--radius-sm);
+}
+
+.platform {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: calc(var(--cell) * 3);
+  height: calc(var(--cell) * 2);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz));
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(0deg, rgb(15 23 42 / 0.06) 0 1px, transparent 1px calc(var(--cell) / 2)),
+    repeating-linear-gradient(90deg, rgb(15 23 42 / 0.06) 0 1px, transparent 1px calc(var(--cell) / 2)),
+    linear-gradient(135deg, #ffffff, #eef2f7);
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 0.08);
+}
+
+/* Thickness of the platform slab (two visible edges) */
+.platformEdgeSouth,
+.platformEdgeEast,
+.platformEdgeNorth,
+.platformEdgeWest {
+  position: absolute;
+  background: #cfd6e0;
+}
+
+.platformEdgeSouth {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 10px;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+.platformEdgeEast {
+  left: 100%;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: #b9c2cf;
+}
+
+/* The other two edges, seen when the city is spun around */
+.platformEdgeNorth {
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 10px;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+}
+
+.platformEdgeWest {
+  right: 100%;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  background: #b9c2cf;
+}
+
+/* ---------- Pipes and data packets ---------- */
+
+.pipe {
+  position: absolute;
+  border-radius: 6px;
+  background: #d5dbe4;
+  transform: translateZ(1px);
+}
+
+.pipeH {
+  left: calc(var(--c) * var(--cell) + var(--cell) / 2);
+  top: calc(var(--r) * var(--cell) + var(--cell) / 2 - 3px);
+  width: var(--cell);
+  height: 6px;
+}
+
+.pipeV {
+  left: calc(var(--c) * var(--cell) + var(--cell) / 2 - 3px);
+  top: calc(var(--r) * var(--cell) + var(--cell) / 2);
+  width: 6px;
+  height: var(--cell);
+}
+
+.pipeLit {
+  background: var(--pipe-color);
+  box-shadow: 0 0 8px var(--pipe-color);
+}
+
+.packet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -1px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px 2px #fff, 0 0 10px 4px color-mix(in srgb, var(--pipe-color) 80%, transparent);
+  animation-duration: 2.1s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: var(--delay);
+  animation-direction: var(--dir);
+}
+
+.pipeH .packet { animation-name: flowH; top: 0; }
+.pipeV .packet { animation-name: flowV; left: 0; }
+
+@keyframes flowH {
+  from { left: 0; } to { left: calc(100% - 6px); }
+}
+
+@keyframes flowV {
+  from { top: 0; } to { top: calc(100% - 6px); }
+}
+
+/* ---------- Buildings (boxes made of 5 faces) ---------- */
+
+.building {
+  --side-1: #d9dee6;   /* colours of an empty building */
+  --side-2: #c5ccd6;
+  --roof: #eef1f5;
+  position: absolute;
+  left: calc(var(--c) * var(--cell) + (var(--cell) - var(--b)) / 2);
+  top: calc(var(--r) * var(--cell) + (var(--cell) - var(--b)) / 2);
+  width: var(--b);
+  height: var(--b);
+  transform-style: preserve-3d;
+  transition: transform 300ms ease;
+}
+
+.started {
+  --side-1: color-mix(in srgb, var(--color) 45%, #fff);
+  --side-2: color-mix(in srgb, var(--color) 60%, #fff);
+  --roof: color-mix(in srgb, var(--color) 25%, #fff);
+}
+
+.done {
+  --side-1: color-mix(in srgb, var(--color) 85%, #000);
+  --side-2: color-mix(in srgb, var(--color) 70%, #000);
+  --roof: var(--color);
+}
+
+.highlighted {
+  transform: translateZ(18px);
+}
+
+.highlighted .top {
+  box-shadow: 0 0 28px 8px color-mix(in srgb, var(--color) 60%, transparent);
+}
+
+.face {
+  position: absolute;
+  transition: transform 500ms ease, height 500ms ease, width 500ms ease;
+}
+
+.top {
+  inset: 0;
+  transform: translateZ(var(--h));
+  background: var(--roof);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+/* Each side stands up from one edge of the square (rotated around that edge) */
+.south {
+  left: 0; top: 100%; width: 100%; height: var(--h);
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: linear-gradient(180deg, var(--side-1), color-mix(in srgb, var(--side-1) 85%, #000));
+}
+
+.north {
+  left: 0; bottom: 100%; width: 100%; height: var(--h);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: var(--side-1);
+}
+
+.east {
+  left: 100%; top: 0; width: var(--h); height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, var(--side-2), color-mix(in srgb, var(--side-2) 85%, #000));
+}
+
+.west {
+  right: 100%; top: 0; width: var(--h); height: 100%;
+  transform-origin: right;
+  transform: rotateY(90deg);
+  background: var(--side-2);
+}
+
+/* Finished phases glow from the roof */
+.done .top {
+  box-shadow: 0 0 24px 6px color-mix(in srgb, var(--color) 55%, transparent), inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+
+/* The current phase's roof pulses */
+.current .top {
+  animation: roofPulse 2s ease-in-out infinite;
+}
+
+@keyframes roofPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color) 60%, transparent); }
+  50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color) 0%, transparent); }
+}
+
+/* ---------- Icons that face the camera ---------- */
+
+.billboard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  /* lift above the roof, then undo the platform rotation so it faces us */
+  transform: translateZ(calc(var(--h) + 6px)) rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1));
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.badge {
+  position: absolute;
+  left: -21px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.3rem;
+  background: #fff;
+  border: 2px solid var(--color);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px -4px rgb(15 23 42 / 0.35);
+  animation: bob 3s ease-in-out infinite;
+}
+
+.building:nth-child(odd) .badge {
+  animation-delay: -1.5s;
+}
+
+.current .badge {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color) 25%, transparent), 0 6px 14px -4px rgb(15 23 42 / 0.35);
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ---------- The list next to the city ---------- */
+
+.legend {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+}
+
+.legendItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px var(--space-3) 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.legendItem:hover,
+.legendActive {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color) 10%, transparent);
+}
+
+.legendCurrent {
+  background: color-mix(in srgb, var(--color) 7%, transparent);
+}
+
+.legendIcon {
+  font-size: 1rem;
+}
+
+.legendText {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.legendLabel {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  color: var(--color);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.legendName {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.legendCount {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A thin progress line under each row */
+.legendBar {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color) var(--fill), var(--color-border) 0);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 860px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .scene {
+    --cell: 80px;
+    --b: 42px;
+    height: 13rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet,
+  .badge,
+  .current .top {
+    animation: none;
+  }
+
+  .platform,
+  .billboard {
+    transition: none;
+  }
+}

@@ -1,0 +1,96 @@
+/*
+ * DESIGN TOKENS
+ * ---------------------------------------------------------------
+ * The single source of truth for Front2Core's visual language.
+ *
+ * These are CSS custom properties ("CSS variables"). Any CSS file can
+ * use them with var(--name), e.g.  color: var(--color-text);
+ *
+ * Why tokens? If we decide the accent colour should change, we change
+ * it HERE once, instead of hunting through every component file.
+ *
+ * Rule of thumb: component CSS should use these variables rather than
+ * hard-coded colours or pixel values.
+ */
+
+:root {
+  /* ---------- Colour: neutrals (most of the UI) ---------- */
+  --color-bg: #fafaf9;            /* page background: warm off-white */
+  --color-surface: #ffffff;       /* panels, code blocks, inputs */
+  --color-surface-muted: #f4f4f3; /* subtle highlighted areas */
+  --color-border: #e5e5e3;        /* thin dividers instead of shadows */
+  --color-border-strong: #d4d4d1;
+
+  --color-text: #1c1c1a;          /* main reading text */
+  --color-text-muted: #5c5c57;    /* secondary text, metadata */
+  --color-text-subtle: #8a8a84;   /* hints, placeholders */
+
+  /* ---------- Colour: brand accent (use sparingly) ---------- */
+  --color-accent: #0f766e;        /* deep teal: links, primary buttons */
+  --color-accent-hover: #115e59;
+  --color-accent-soft: #e6f4f2;   /* light background for highlights */
+
+  /* ---------- Colour: status ---------- */
+  --color-success: #15803d;       /* completed lessons */
+  --color-success-soft: #e8f5ec;
+  --color-warning: #b45309;       /* "illustrative example" notes */
+  --color-warning-soft: #fdf3e7;
+  --color-danger: #b91c1c;        /* wrong checkpoint answers */
+  --color-danger-soft: #fbeaea;
+
+  /* ---------- Colour: phase markers (small dots/bars only) ---------- */
+  --color-phase-1: #2563eb;  /* Understand How Systems Work */
+  --color-phase-2: #0891b2;  /* API & Server */
+  --color-phase-3: #059669;  /* Database & System Flow */
+  --color-phase-4: #ca8a04;  /* User Requirements & Business Flow */
+  --color-phase-5: #ea580c;  /* Deployment & Troubleshooting */
+  --color-phase-6: #9333ea;  /* Technical Communication & Problem Solving */
+
+  /* ---------- Typography ---------- */
+  /* System font stacks: fast (no download) and native-looking on every OS. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px: UI text */
+  --text-reading: 1.0625rem; /* 17px: lesson body text */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.5rem;     /* 24px */
+  --text-2xl: 2rem;      /* 32px */
+  --text-3xl: 2.5rem;    /* 40px */
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-reading: 1.7; /* generous line height for long-form reading */
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Spacing (4px based scale) ---------- */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+
+  /* ---------- Layout ---------- */
+  --width-reading: 68ch;   /* ideal line length for reading (~65–75 chars) */
+  --width-page: 72rem;     /* max width of the whole page (1152px) */
+  --nav-height: 3.5rem;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* ---------- Motion (kept minimal on purpose) ---------- */
+  --transition-fast: 120ms ease;
+}

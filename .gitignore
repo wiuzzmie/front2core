@@ -1,0 +1,19 @@
+# Dependencies (re-created by `npm install`)
+node_modules/
+
+# Build output (re-created by `npm run build`)
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local environment files (may contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Editor / OS files
+.DS_Store
+.idea/
+*.swp
