@@ -1,10 +1,9 @@
 // Week 1 · Lesson 3: What is a server?  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-01-what-is-a-server.md
 
 export default {
   id: 'what-is-a-server',
-  status: 'draft',
   estimatedMinutes: 25,
   summary:
     'Learn what people mean by "the server": a machine, a program, or both. Then see how a server program waits for requests and answers them, using a real Node.js example and the dev server you already run every day.',

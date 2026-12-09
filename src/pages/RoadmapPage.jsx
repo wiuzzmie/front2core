@@ -4,7 +4,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { getAllLessons, getPhases } from '../content/index.js';
-import { useLanguage } from '../i18n/useLanguage.js';
+import { t } from '../text/uiText.js';
 import { useProgress } from '../progress/useProgress.js';
 import { getCompletionStats, getCurrentLesson } from '../utils/progressStats.js';
 import ProgressBar from '../components/ui/ProgressBar.jsx';
@@ -13,8 +13,7 @@ import styles from './RoadmapPage.module.css';
 
 function RoadmapPage() {
   const { progress } = useProgress();
-  const { t, language } = useLanguage();
-  const allLessons = getAllLessons(language);
+  const allLessons = getAllLessons();
   const currentWeekId = getCurrentLesson(allLessons, progress.completedLessons)?.week.id;
   const { hash } = useLocation();
 
@@ -34,7 +33,7 @@ function RoadmapPage() {
       </header>
 
       <ol className={styles.phases}>
-        {getPhases(language).map((phase) => (
+        {getPhases().map((phase) => (
           <li key={phase.id} id={phase.id} className={styles.phase}>
             <div className={styles.phaseHeader}>
               <p className={styles.phaseNumber}>

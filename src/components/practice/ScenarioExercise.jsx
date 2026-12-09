@@ -6,13 +6,12 @@
 import { useId, useState } from 'react';
 import ContentBlocks from '../lesson/ContentBlocks.jsx';
 import InlineText from '../lesson/InlineText.jsx';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import { useProgress } from '../../progress/useProgress.js';
 import styles from './practice.module.css';
 
 function ScenarioExercise({ lessonId, exercise }) {
   const { progress, saveExerciseNote } = useProgress();
-  const { t } = useLanguage();
   const [showGuidance, setShowGuidance] = useState(false);
   const textareaId = useId();
 

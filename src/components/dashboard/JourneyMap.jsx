@@ -22,7 +22,7 @@
 
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import { PHASE_ICONS } from './phaseIcons.js';
 import styles from './JourneyMap.module.css';
 
@@ -40,7 +40,6 @@ const TILT_LIMITS = [30, 80];       // never tilt flat or upside down
  * @param {string} [currentPhaseId] - the phase of the next lesson to do
  */
 function JourneyMap({ phaseStats, currentPhaseId }) {
-  const { t } = useLanguage();
   const sceneRef = useRef(null);
   const angles = useRef({ ...REST });  // current view angles
   const drag = useRef(null);           // where the drag started, while dragging

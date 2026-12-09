@@ -1,10 +1,9 @@
 // Week 3 · Lesson 3: Request and Response  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-03-request-and-response.md
 
 export default {
   id: 'request-and-response',
-  status: 'draft',
   estimatedMinutes: 25,
   summary:
     'Take an HTTP request and response apart, line by line. Then find every part in your fetch code and in the browser’s Network tab.',

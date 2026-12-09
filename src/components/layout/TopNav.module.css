@@ -73,38 +73,6 @@
   gap: var(--space-3);
 }
 
-/* ---------- EN | BM switcher ---------- */
-
-.switcher {
-  display: flex;
-  padding: 2px;
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.switchButton {
-  padding: 2px var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-muted);
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.switchButton:hover {
-  color: var(--color-text);
-}
-
-.switchActive,
-.switchActive:hover {
-  color: var(--color-text);
-  background: var(--color-surface);
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
 @media (max-width: 600px) {
   .inner {
     padding: 0 var(--space-4);

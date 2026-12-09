@@ -7,7 +7,7 @@
 
 import { Link } from 'react-router';
 import { getAllLessons, getLessonsForWeek, getPhases } from '../content/index.js';
-import { useLanguage } from '../i18n/useLanguage.js';
+import { t } from '../text/uiText.js';
 import { useProgress } from '../progress/useProgress.js';
 import { getCompletionStats, getCurrentLesson, getLessonStatus, getPhaseStats } from '../utils/progressStats.js';
 import JourneyMap from '../components/dashboard/JourneyMap.jsx';
@@ -17,13 +17,12 @@ import styles from './DashboardPage.module.css';
 
 function DashboardPage() {
   const { progress } = useProgress();
-  const { t, language } = useLanguage();
-  const allLessons = getAllLessons(language);
+  const allLessons = getAllLessons();
 
   // Everything below is CALCULATED from progress. We don't store it
   // separately, so it can never get out of sync.
   const overall = getCompletionStats(allLessons, progress.completedLessons);
-  const phaseStats = getPhaseStats(getPhases(language), progress.completedLessons);
+  const phaseStats = getPhaseStats(getPhases(), progress.completedLessons);
   const currentLesson = getCurrentLesson(allLessons, progress.completedLessons);
 
   return (
@@ -49,7 +48,6 @@ function DashboardPage() {
 
 // The main action: a dark banner with slowly drifting coloured shapes.
 function ContinueLearning({ lesson, hasStarted }) {
-  const { t } = useLanguage();
 
   const shapes = (
     <span className={styles.shapes} aria-hidden="true">
@@ -105,7 +103,6 @@ function ContinueLearning({ lesson, hasStarted }) {
 
 // Overall progress as a big ring (a conic gradient filled up to --fill)
 function OverallRing({ overall }) {
-  const { t } = useLanguage();
 
   return (
     <section className={styles.ringCard} aria-labelledby="overall-heading">
@@ -129,9 +126,8 @@ function OverallRing({ overall }) {
 // This week's lessons as a row of small cards
 function ThisWeek({ lesson }) {
   const { progress } = useProgress();
-  const { t, language } = useLanguage();
   const { week } = lesson;
-  const lessons = getLessonsForWeek(week.id, language);
+  const lessons = getLessonsForWeek(week.id);
 
   return (
     <section className={styles.week} aria-labelledby="week-heading">

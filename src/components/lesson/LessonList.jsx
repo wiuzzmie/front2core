@@ -10,14 +10,13 @@
 import { Link } from 'react-router';
 import StatusIcon from '../ui/StatusIcon.jsx';
 import { getAllLessons } from '../../content/index.js';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import { useProgress } from '../../progress/useProgress.js';
 import { getCurrentLesson, getLessonStatus } from '../../utils/progressStats.js';
 import styles from './LessonList.module.css';
 
 function LessonList({ lessons, activeLessonId, compact = false }) {
   const { progress } = useProgress();
-  const { t } = useLanguage();
   const currentLesson = getCurrentLesson(getAllLessons(), progress.completedLessons);
 
   return (

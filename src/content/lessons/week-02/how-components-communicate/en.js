@@ -1,10 +1,9 @@
 // Week 2 · Lesson 2: How system components communicate  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-02-how-components-communicate.md
 
 export default {
   id: 'how-components-communicate',
-  status: 'draft',
   estimatedMinutes: 25,
   summary:
     'Follow one click from the browser to the database and back. Learn which part talks to which, who starts each conversation, and what can go wrong at every step.',

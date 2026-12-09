@@ -3,7 +3,7 @@
 // "On this page" table of contents, so both always match.
 //
 // `id`  → the HTML id, used for links like  /lessons/xyz#how-it-works.
-//         Section titles are interface text: see `lessonSections` in i18n/uiStrings.js.
+//         Section titles are interface text: see `lessonSections` in text/uiText.js.
 // `key` → the field name inside lesson.sections (parts 1–5 only)
 // `icon` → a small emoji shown in the lesson stepper (decorative only)
 

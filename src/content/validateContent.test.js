@@ -18,33 +18,24 @@ describe('course content', () => {
 describe('validateContent', () => {
   it('reports a checkpoint answer that points to a missing option', () => {
     const broken = structuredClone(firstLesson);
-    broken.en.checkpoint[0].correctIndex = 99;
+    broken.checkpoint[0].correctIndex = 99;
 
-    const { errors } = validateContent(phases, { [broken.en.id]: broken });
+    const { errors } = validateContent(phases, { [broken.id]: broken });
     expect(errors.some((message) => message.includes('correctIndex'))).toBe(true);
   });
 
-  it('reports a translation whose correct answer differs from English', () => {
+  it('reports a section with no blocks', () => {
     const broken = structuredClone(firstLesson);
-    broken.ms.checkpoint[0].correctIndex = 0;
+    broken.sections.whatIsIt = [];
 
-    const { errors } = validateContent(phases, { [broken.en.id]: broken });
-    expect(errors.some((message) => message.includes('checkpoint') && message.includes('differs'))).toBe(true);
+    const { errors } = validateContent(phases, { [broken.id]: broken });
+    expect(errors.some((message) => message.includes('sections.whatIsIt'))).toBe(true);
   });
 
-  it('reports a translation with a missing paragraph', () => {
-    const broken = structuredClone(firstLesson);
-    broken.ms.sections.whatIsIt.pop();
+  it('reports a lesson that is not in the curriculum', () => {
+    const stray = { ...structuredClone(firstLesson), id: 'not-in-curriculum' };
 
-    const { errors } = validateContent(phases, { [broken.en.id]: broken });
-    expect(errors.some((message) => message.includes('sections.whatIsIt') && message.includes('differs'))).toBe(true);
-  });
-
-  it('only warns (does not fail) when a lesson has no translation yet', () => {
-    const englishOnly = { en: structuredClone(firstLesson.en) };
-
-    const { errors, warnings } = validateContent(phases, { [englishOnly.en.id]: englishOnly });
-    expect(errors).toEqual([]);
-    expect(warnings.some((message) => message.includes('no Bahasa Melayu translation'))).toBe(true);
+    const { errors } = validateContent(phases, { [stray.id]: stray });
+    expect(errors.some((message) => message.includes('not listed in curriculum.js'))).toBe(true);
   });
 });

@@ -2,12 +2,11 @@
 // Shows a code sample with an optional caption and a Copy button.
 
 import { useState } from 'react';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import styles from './CodeBlock.module.css';
 
 function CodeBlock({ code, language, caption }) {
   const [copied, setCopied] = useState(false);
-  const { t } = useLanguage();
 
   async function handleCopy() {
     try {

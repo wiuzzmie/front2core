@@ -1,10 +1,9 @@
 // Week 1 · Lesson 2: Front-End vs Back-End  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-01-frontend-vs-backend.md
 
 export default {
   id: 'frontend-vs-backend',
-  status: 'draft',
   estimatedMinutes: 20,
   summary:
     'Understand the real difference between front-end and back-end: not the language or the framework, but where the code runs, who controls that environment, and what each side is responsible for.',

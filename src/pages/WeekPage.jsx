@@ -3,7 +3,7 @@
 
 import { Link, useParams } from 'react-router';
 import { getAllWeeks, getLessonsForWeek, getWeekById } from '../content/index.js';
-import { useLanguage } from '../i18n/useLanguage.js';
+import { t } from '../text/uiText.js';
 import LessonList from '../components/lesson/LessonList.jsx';
 import ReflectionForm from '../components/practice/ReflectionForm.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
@@ -12,13 +12,12 @@ import styles from './WeekPage.module.css';
 
 function WeekPage() {
   const { weekId } = useParams();
-  const { t, language } = useLanguage();
-  const week = getWeekById(weekId, language);
+  const week = getWeekById(weekId);
 
   if (!week) return <NotFoundPage />;
 
   const { phase } = week;
-  const allWeeks = getAllWeeks(language);
+  const allWeeks = getAllWeeks();
   const index = allWeeks.findIndex((w) => w.id === week.id);
   const previousWeek = allWeeks[index - 1];
   const nextWeek = allWeeks[index + 1];
@@ -50,7 +49,7 @@ function WeekPage() {
 
       <section className={shared.section} aria-labelledby="lessons-heading">
         <h2 id="lessons-heading" className={shared.sectionTitle}>{t.week.lessons}</h2>
-        <LessonList lessons={getLessonsForWeek(week.id, language)} />
+        <LessonList lessons={getLessonsForWeek(week.id)} />
       </section>
 
       <section className={shared.section} aria-labelledby="reflection-heading">

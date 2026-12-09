@@ -11,11 +11,11 @@
 // content/validateContent.js.
 
 import CodeBlock from './CodeBlock.jsx';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import InlineText from './InlineText.jsx';
 import styles from './ContentBlocks.module.css';
 
-// `t` is the interface text for the current language (for callout labels).
+// `t` is the interface text (for callout labels).
 function renderBlock(block, t) {
   switch (block.type) {
     case 'paragraph':
@@ -112,7 +112,6 @@ function renderBlock(block, t) {
 }
 
 function ContentBlocks({ blocks }) {
-  const { t } = useLanguage();
 
   return (
     <div className={styles.blocks}>

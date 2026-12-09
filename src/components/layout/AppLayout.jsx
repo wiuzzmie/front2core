@@ -5,12 +5,11 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import TopNav from './TopNav.jsx';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import styles from './AppLayout.module.css';
 
 function AppLayout() {
   const { pathname } = useLocation();
-  const { t } = useLanguage();
 
   // Single-page apps don't reload between pages, so the browser keeps the
   // old scroll position. Scroll to the top whenever the page (path) changes.

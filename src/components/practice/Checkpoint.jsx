@@ -5,14 +5,13 @@
 // a page refresh. A wrong answer can be retried.
 
 import { useId, useState } from 'react';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import { useProgress } from '../../progress/useProgress.js';
 import { getCheckpointScore } from '../../utils/progressStats.js';
 import styles from './Checkpoint.module.css';
 
 function Checkpoint({ lessonId, questions }) {
   const { progress, saveCheckpointAnswer, clearCheckpointAnswer } = useProgress();
-  const { t } = useLanguage();
   const answers = progress.checkpointAnswers[lessonId] ?? {};
   const score = getCheckpointScore(questions, answers);
 
@@ -45,7 +44,6 @@ function Checkpoint({ lessonId, questions }) {
 function CheckpointQuestion({ number, question, savedAnswer, onCheck, onRetry }) {
   // `selected` = the option clicked but not yet checked (temporary, so local state).
   const [selected, setSelected] = useState(null);
-  const { t } = useLanguage();
   const groupName = useId(); // unique name so radio groups don't interfere with each other
 
   const isChecked = savedAnswer !== undefined;

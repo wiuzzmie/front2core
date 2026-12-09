@@ -1,10 +1,9 @@
 // Week 3 · Lesson 1: HTTP and HTTPS  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-03-http-and-https.md
 
 export default {
   id: 'http-and-https',
-  status: 'draft',
   estimatedMinutes: 20,
   summary:
     'Learn the protocol behind every request your front-end makes, what the "S" in HTTPS adds, and why a page served over HTTPS cannot load data from plain HTTP.',

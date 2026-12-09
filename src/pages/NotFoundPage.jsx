@@ -1,11 +1,10 @@
 // Shown for unknown URLs, and for unknown lesson or week ids.
 
 import { Link } from 'react-router';
-import { useLanguage } from '../i18n/useLanguage.js';
+import { t } from '../text/uiText.js';
 import shared from './pages.module.css';
 
 function NotFoundPage() {
-  const { t } = useLanguage();
 
   return (
     <header className={shared.header}>

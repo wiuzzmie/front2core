@@ -1,10 +1,9 @@
 // Week 2 · Lesson 1: What is a database?  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-02-what-is-a-database.md
 
 export default {
   id: 'what-is-a-database',
-  status: 'draft',
   estimatedMinutes: 20,
   summary:
     'Find out where an application keeps its data, why it needs a database instead of variables or files, and how a database is different from the browser storage you already use.',

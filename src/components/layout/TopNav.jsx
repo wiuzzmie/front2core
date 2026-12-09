@@ -3,12 +3,10 @@
 // current one, so we can style the active item differently.
 
 import { Link, NavLink } from 'react-router';
-import { LANGUAGES } from '../../i18n/languages.js';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import styles from './TopNav.module.css';
 
 function TopNav() {
-  const { t } = useLanguage();
 
   const navItems = [
     { to: '/', label: t.nav.dashboard, end: true }, // `end`: only active on exactly "/"
@@ -41,33 +39,9 @@ function TopNav() {
             </ul>
           </nav>
 
-          <LanguageSwitcher />
         </div>
       </div>
     </header>
-  );
-}
-
-// The EN | BM toggle. Kept in this file because only the nav uses it.
-function LanguageSwitcher() {
-  const { language, setLanguage, t } = useLanguage();
-
-  return (
-    <div className={styles.switcher} role="group" aria-label={t.layout.languageSwitcher}>
-      {LANGUAGES.map((option) => (
-        <button
-          key={option.code}
-          type="button"
-          lang={option.code}
-          title={option.name}
-          aria-pressed={language === option.code}
-          className={language === option.code ? `${styles.switchButton} ${styles.switchActive}` : styles.switchButton}
-          onClick={() => setLanguage(option.code)}
-        >
-          {option.shortLabel}
-        </button>
-      ))}
-    </div>
   );
 }
 

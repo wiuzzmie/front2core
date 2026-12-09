@@ -14,15 +14,12 @@ const { errors, warnings } = validateContent(phases, lessonContentById);
 const weeks = phases.flatMap((phase) => phase.weeks);
 const plannedLessons = weeks.flatMap((week) => week.lessons);
 const written = Object.values(lessonContentById);
-const published = written.filter((lesson) => lesson.en.status === 'published');
-const translated = written.filter((lesson) => lesson.ms);
 
 console.log('\nFront2Core content check');
 console.log('────────────────────────');
 console.log(`Phases:   ${phases.length}`);
 console.log(`Weeks:    ${weeks.length}`);
-console.log(`Lessons:  ${written.length} written (${published.length} published) of ${plannedLessons.length} planned`);
-console.log(`BM:       ${translated.length} of ${written.length} written lessons translated\n`);
+console.log(`Lessons:  ${written.length} written of ${plannedLessons.length} planned\n`);
 
 warnings.forEach((message) => console.log(`⚠  ${message}`));
 errors.forEach((message) => console.log(`✗  ${message}`));

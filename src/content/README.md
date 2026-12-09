@@ -13,8 +13,7 @@ content/
     ├── index.js      # registry: lists every lesson that exists
     └── week-01/
         └── what-is-a-software-system/
-            ├── en.js # English (the original, required)
-            └── ms.js # Bahasa Melayu (translation, optional)
+            └── en.js # the lesson content
 ```
 
 Run `npm run check:content` after editing content. It reports missing sections,
@@ -27,8 +26,8 @@ broken references and duplicate IDs.
 1. `curriculum.js` lists **every planned lesson** (id and title), even lessons
    that are not written yet. That lets the roadmap show the full 12 weeks from day one.
 2. A lesson's **content** lives in its own folder under `lessons/week-XX/`,
-   with one file per language.
-3. `lessons/index.js` **registers** each lesson (both language files). A lesson listed in the
+   in a file called `en.js`.
+3. `lessons/index.js` **registers** each lesson. A lesson listed in the
    curriculum but not registered is shown as "Coming soon".
 
 ## Golden rule: IDs never change
@@ -38,25 +37,6 @@ after release would silently erase that learner's progress for the lesson.
 Change the `title` freely, **never the `id`**.
 
 ---
-
-## Two languages (English + Bahasa Melayu)
-
-- Curriculum text is written as `{ en: '…', ms: '…' }` (lists: `{ en: [...], ms: [...] }`).
-- Each lesson has `en.js` (written first, fact-checked) and `ms.js` (translated from it).
-- **The structure must be identical** in both files: same sections, same block types in the
-  same order, same number of list items, same checkpoint `id`s and `correctIndex`, same
-  reference URLs. Progress is saved by question id and answer position, so a mismatch would
-  mark a learner's answer wrong in one language. `npm run check:content` enforces this.
-- If `ms.js` does not exist yet, the app shows the English version with a notice.
-
-**Bahasa Melayu style**
-
-- Address the learner as **"anda"**. Friendly, clear, not overly formal.
-- Keep common technical terms in English (API, server, database, request, response,
-  front-end, component, deploy…). That is what learners see at work and in documentation.
-  When a Malay term helps, give it once: "sistem perisian (software system)".
-- Code stays the same; translate only code **comments** and user-facing messages.
-- Reference titles stay in English (they are the real page titles); translate descriptions.
 
 ## Lesson file shape
 
@@ -76,7 +56,6 @@ Every lesson follows the same 8-part structure:
 ```js
 export default {
   id: 'what-is-a-server',      // must match the id in curriculum.js
-  status: 'draft',             // 'draft' | 'published'
   estimatedMinutes: 20,
   summary: 'One sentence describing what the learner will understand.',
 
@@ -145,7 +124,7 @@ Callout variants:
   build one connected picture.
 - Never invent technical facts or links. Every reference URL must be opened and
   checked before it is added.
-- **Fact-check every lesson** before it is published: read the sources, compare each
+- **Fact-check every lesson** when it is written: read the sources, compare each
   claim, and record the result in `docs/fact-checks/<week>-<lesson-id>.md`
   (see the Week 1 example for the format).
 - Label invented scenarios, URLs and code with an `illustrative` callout.

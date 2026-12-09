@@ -27,7 +27,6 @@ issues confidently and communicating them clearly.
 - [Vite](https://vite.dev/) for the dev server and build
 - Plain CSS with design tokens (CSS variables) and CSS Modules
 - No back-end yet: content ships with the app and progress is saved in `localStorage`
-- Bilingual: English and Bahasa Melayu, switchable at any time (EN | BM in the top bar)
 
 ## Getting started
 
@@ -57,7 +56,7 @@ src/
 │   └── ui/             # ProgressBar, StatusIcon
 ├── content/            # curriculum + lesson data (see content/README.md)
 ├── progress/           # learner progress: storage, context, useProgress hook
-├── i18n/               # English / Bahasa Melayu: language switcher, UI text
+├── text/               # uiText.js: all interface text (buttons, headings, messages)
 ├── utils/              # pure helper functions (+ tests)
 └── styles/
     ├── tokens.css      # design tokens: colours, spacing, fonts

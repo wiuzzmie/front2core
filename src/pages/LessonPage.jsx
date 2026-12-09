@@ -10,8 +10,7 @@
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getAdjacentLessons, getAllLessons, getLessonById, getLessonsForWeek } from '../content/index.js';
-import { formatDate } from '../i18n/languages.js';
-import { useLanguage } from '../i18n/useLanguage.js';
+import { formatDate, t } from '../text/uiText.js';
 import { useProgress } from '../progress/useProgress.js';
 import ContentBlocks from '../components/lesson/ContentBlocks.jsx';
 import LessonList from '../components/lesson/LessonList.jsx';
@@ -24,14 +23,12 @@ import styles from './LessonPage.module.css';
 
 function LessonPage() {
   const { lessonId } = useParams(); // the ":lessonId" part of the URL
-  const { t, language } = useLanguage();
-  const lesson = getLessonById(lessonId, language);
+  const lesson = getLessonById(lessonId);
 
   if (!lesson) return <NotFoundPage />;
 
   const { week, phase, content } = lesson;
-  const weekLessons = getLessonsForWeek(week.id, language);
-  const isFallback = content && lesson.contentLanguage !== language;
+  const weekLessons = getLessonsForWeek(week.id);
 
   return (
     // --phase: this phase's colour, used by the CSS of the header, stepper and diagrams
@@ -48,9 +45,8 @@ function LessonPage() {
 
       {/* ── Middle: the lesson ──
           key={lesson.id} tells React this is a NEW article when the lesson
-          changes, so local state (e.g. "show suggested answer") resets.
-          lang={…} tells the browser which language the text is in. */}
-      <article key={lesson.id} className={styles.article} lang={content ? lesson.contentLanguage : language}>
+          changes, so local state (e.g. "show suggested answer") resets. */}
+      <article key={lesson.id} className={styles.article}>
         <header className={styles.header}>
           <p className={shared.eyebrow}>
             <Link to="/roadmap">{t.common.phase(phase.number)}</Link>
@@ -65,13 +61,7 @@ function LessonPage() {
             <>
               <p className={styles.meta}>
                 {t.lesson.minRead(content.estimatedMinutes)}
-                {content.status === 'draft' && <span className={styles.draft}>{t.common.draft}</span>}
               </p>
-              {isFallback && (
-                <p className={styles.fallback} lang={language}>
-                  {t.lesson.notTranslated}
-                </p>
-              )}
               <p className={shared.lead}>{content.summary}</p>
             </>
           )}
@@ -93,7 +83,6 @@ function LessonPage() {
 // The 8 sections, shown one at a time, with a stepper on top and
 // Back / Next buttons below. The last step also shows the completion box.
 function LessonBody({ lesson }) {
-  const { t } = useLanguage();
   const { content } = lesson;
   const topRef = useRef(null);
 
@@ -198,20 +187,19 @@ function References({ references }) {
 
 function CompletionBox({ lessonId }) {
   const { progress, isLessonComplete, markLessonComplete, markLessonIncomplete } = useProgress();
-  const { t, language } = useLanguage();
   const [justCompleted, setJustCompleted] = useState(false); // show the celebration only right after clicking
   const completedAt = progress.completedLessons[lessonId];
 
   if (isLessonComplete(lessonId)) {
     const done = Object.keys(progress.completedLessons).length;
-    const total = getAllLessons(language).length;
+    const total = getAllLessons().length;
 
     return (
       <div className={`${styles.completion} ${styles.completionDone} ${justCompleted ? styles.celebrate : ''}`}>
         {justCompleted && <span className={styles.confetti} aria-hidden="true">🎉</span>}
         <p>
           <strong>{t.lesson.completed}</strong>
-          <span className={shared.muted}> · {formatDate(completedAt, language)}</span>
+          <span className={shared.muted}> · {formatDate(completedAt)}</span>
           {justCompleted && <span className={styles.celebrateText} role="status">{t.lesson.celebrate(done, total)}</span>}
         </p>
         <button type="button" className={styles.undo} onClick={() => { setJustCompleted(false); markLessonIncomplete(lessonId); }}>
@@ -235,7 +223,6 @@ function CompletionBox({ lessonId }) {
 }
 
 function ComingSoon({ week }) {
-  const { t } = useLanguage();
 
   return (
     <div className={shared.panel}>
@@ -253,8 +240,7 @@ function ComingSoon({ week }) {
 }
 
 function LessonPager({ lessonId }) {
-  const { t, language } = useLanguage();
-  const { previous, next } = getAdjacentLessons(lessonId, language);
+  const { previous, next } = getAdjacentLessons(lessonId);
 
   return (
     <nav className={shared.pager} aria-label={t.lesson.pagerLabel}>

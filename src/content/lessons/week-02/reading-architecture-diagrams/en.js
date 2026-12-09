@@ -1,10 +1,9 @@
 // Week 2 · Lesson 3: Reading a basic architecture diagram  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-02-reading-architecture-diagrams.md
 
 export default {
   id: 'reading-architecture-diagrams',
-  status: 'draft',
   estimatedMinutes: 25,
   summary:
     'Learn to read the boxes-and-arrows diagrams teams use to describe a system. Use the C4 model’s ideas to find the parts, follow a user action through them, and spot what a diagram is not telling you.',

@@ -1,9 +1,8 @@
 // Week 1 · Lesson 1: What is a software system?  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 
 export default {
   id: 'what-is-a-software-system',
-  status: 'draft',
   estimatedMinutes: 20,
   summary:
     'See a web application as a set of connected parts (front-end, back-end, database, external services and infrastructure) instead of just the screen you build.',

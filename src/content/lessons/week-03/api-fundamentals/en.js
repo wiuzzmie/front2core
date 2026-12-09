@@ -1,10 +1,9 @@
 // Week 3 · Lesson 2: API fundamentals  (English)
-// See ../../../README.md for the lesson format. Translation: ./ms.js
+// See ../../../README.md for the lesson format.
 // Fact check: docs/fact-checks/week-03-api-fundamentals.md
 
 export default {
   id: 'api-fundamentals',
-  status: 'draft',
   estimatedMinutes: 25,
   summary:
     'Understand what an API is, what an endpoint is, and how to read API documentation, so that "just call the API" stops being a mystery.',

@@ -7,8 +7,7 @@
 
 import { Link } from 'react-router';
 import { getAllLessons, getAllWeeks, getLessonById, getPhases } from '../content/index.js';
-import { formatDate } from '../i18n/languages.js';
-import { useLanguage } from '../i18n/useLanguage.js';
+import { formatDate, t } from '../text/uiText.js';
 import { useProgress } from '../progress/useProgress.js';
 import { getCheckpointScore, getCompletionStats, getPhaseStats } from '../utils/progressStats.js';
 import InlineText from '../components/lesson/InlineText.jsx';
@@ -18,16 +17,14 @@ import styles from './ProgressPage.module.css';
 
 function ProgressPage() {
   const { progress, resetProgress } = useProgress();
-  const { t, language } = useLanguage();
-  const allLessons = getAllLessons(language);
+  const allLessons = getAllLessons();
   const writtenLessons = allLessons.filter((lesson) => lesson.hasContent);
 
   const overall = getCompletionStats(allLessons, progress.completedLessons);
-  const phaseStats = getPhaseStats(getPhases(language), progress.completedLessons);
+  const phaseStats = getPhaseStats(getPhases(), progress.completedLessons);
 
-  // Checkpoint questions of a written lesson. Question ids and answers are the
-  // same in every language, so scores are the same whichever language is shown.
-  const questionsFor = (lessonId) => getLessonById(lessonId, language).content.checkpoint;
+  // Checkpoint questions of a written lesson.
+  const questionsFor = (lessonId) => getLessonById(lessonId).content.checkpoint;
 
   // Checkpoint totals across all written lessons
   const checkpointTotals = writtenLessons.reduce(
@@ -44,7 +41,7 @@ function ProgressPage() {
     .filter((lesson) => lesson.id in progress.completedLessons)
     .map((lesson) => ({ ...lesson, completedAt: progress.completedLessons[lesson.id] }));
 
-  const allWeeks = getAllWeeks(language);
+  const allWeeks = getAllWeeks();
   const weeksWithReflections = allWeeks.filter((week) =>
     Object.values(progress.reflections[week.id]?.answers ?? {}).some((text) => text.trim() !== ''),
   );
@@ -153,7 +150,7 @@ function ProgressPage() {
                 <span className={styles.timelineDot} aria-hidden="true">✓</span>
                 <Link to={`/lessons/${lesson.id}`} className={styles.timelineTitle}>{lesson.title}</Link>
                 <span className={styles.timelineMeta}>
-                  {t.common.phase(lesson.phase.number)} · {t.common.week(lesson.week.number)} · {formatDate(lesson.completedAt, language)}
+                  {t.common.phase(lesson.phase.number)} · {t.common.week(lesson.week.number)} · {formatDate(lesson.completedAt)}
                 </span>
               </li>
             ))}
@@ -175,7 +172,7 @@ function ProgressPage() {
                   <span>
                     <strong>{t.common.week(week.number)}: {week.title}</strong>
                     <span className={styles.reviewReason}>
-                      {t.progress.lastEdited(formatDate(progress.reflections[week.id].updatedAt, language))}
+                      {t.progress.lastEdited(formatDate(progress.reflections[week.id].updatedAt))}
                     </span>
                   </span>
                 </Link>

@@ -4,11 +4,10 @@
 //   open     → plain ring (written, not started)
 //   soon     → dashed ring (not written yet)
 
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { t } from '../../text/uiText.js';
 import styles from './StatusIcon.module.css';
 
 function StatusIcon({ status }) {
-  const { t } = useLanguage();
 
   return (
     <span className={`${styles.icon} ${styles[status]}`} role="img" aria-label={t.status[status]}>

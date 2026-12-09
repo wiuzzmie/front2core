@@ -2,14 +2,12 @@
 // One text box per reflection prompt of the week. Saved automatically.
 
 import { useId } from 'react';
-import { formatDate } from '../../i18n/languages.js';
-import { useLanguage } from '../../i18n/useLanguage.js';
+import { formatDate, t } from '../../text/uiText.js';
 import { useProgress } from '../../progress/useProgress.js';
 import styles from './practice.module.css';
 
 function ReflectionForm({ week }) {
   const { progress, saveReflection } = useProgress();
-  const { t, language } = useLanguage();
   const baseId = useId();
   const reflection = progress.reflections[week.id];
 
@@ -35,7 +33,7 @@ function ReflectionForm({ week }) {
 
       <p className={styles.hint}>
         {reflection?.updatedAt
-          ? t.reflection.savedAt(formatDate(reflection.updatedAt, language))
+          ? t.reflection.savedAt(formatDate(reflection.updatedAt))
           : t.reflection.savedHint}
       </p>
     </div>
